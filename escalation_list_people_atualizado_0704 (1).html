@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Escalation List Suporte Telecom</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+            background-color: #f1f5f9;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f5f9;
+        }
+
+        .main-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Banner Header */
+        .header-banner {
+            background-color: #003366;
+            border-bottom: 4px solid #cc0000;
+            border-radius: 10px;
+            padding: 20px 24px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .logo-text {
+            font-size: 26pt;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        .logo-dot {
+            color: #cc0000;
+        }
+        .logo-sub {
+            font-size: 9.5pt;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+        .header-divider {
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.25);
+            height: 48px;
+        }
+        .title-main {
+            font-size: 22pt;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: right;
+            line-height: 1;
+        }
+        .title-sub {
+            font-size: 11pt;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: right;
+            margin-top: 5px;
+            opacity: 0.95;
+        }
+
+        /* Section Headings */
+        .section-header {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 11.5pt;
+            font-weight: 700;
+            margin-top: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* Contacts Table */
+        .contacts-table-wrapper {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .contacts-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .contacts-table th {
+            background-color: #ffffff;
+            color: #003366;
+            padding: 12px 14px;
+            font-size: 10pt;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .contacts-table td {
+            background-color: #ffffff;
+            padding: 11px 14px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 9.5pt;
+        }
+        .contacts-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Level Badge Circle */
+        .level-circle {
+            background-color: #003366;
+            color: #ffffff;
+            width: 26px;
+            height: 26px;
+            line-height: 26px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 9pt;
+            margin: 0 auto;
+        }
+
+        .resp-title {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .resp-access {
+            color: #cc0000;
+            font-weight: 700;
+        }
+        .phone-link {
+            font-weight: 700;
+            color: #003366;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .phone-link:hover {
+            text-decoration: underline;
+            color: #cc0000;
+        }
+
+        /* Time Pill Badges */
+        .badge-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 9pt;
+            color: #ffffff;
+            text-align: center;
+        }
+        .pill-imed { background-color: #10b981; }
+        .pill-1h   { background-color: #f59e0b; }
+        .pill-2h   { background-color: #f97316; }
+        .pill-4h   { background-color: #ef4444; }
+        .pill-6h   { background-color: #991b1b; }
+
+        /* Obs Box */
+        .obs-box {
+            background-color: #e0f2fe;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 10px 16px;
+            color: #0369a1;
+            font-size: 9.5pt;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        /* Fluxo List */
+        .fluxo-container {
+            margin-bottom: 16px;
+        }
+        .fluxo-item {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 9px 16px;
+            margin-bottom: 8px;
+            font-size: 9.5pt;
+            color: #334155;
+        }
+        .fluxo-num {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            background-color: #003366;
+            color: #ffffff;
+            border-radius: 50%;
+            text-align: center;
+            font-weight: 800;
+            font-size: 8.5pt;
+            margin-right: 10px;
+        }
+        .fluxo-bold {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Guidelines */
+        .guidelines-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #003366;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 18px;
+        }
+        .guidelines-box p {
+            margin: 0 0 6px 0;
+        }
+        .guidelines-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer-text {
+            text-align: center;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: italic;
+            color: #003366;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <!-- Header Banner -->
+    <div class="header-banner">
+        <table class="header-table">
+            <tr>
+                <td style="width: 40%;">
+                    <div class="logo-text">people<span class="logo-dot">.</span></div>
+                    <div class="logo-sub">TELECOM</div>
+                </td>
+                <td style="width: 5%;">
+                    <div class="header-divider"></div>
+                </td>
+                <td style="width: 55%;">
+                    <div class="title-main">ESCALATION LIST</div>
+                    <div class="title-sub">SUPORTE TÉCNICO PEOPLE</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section-header">
+        🎧 1. Lista de contatos e níveis de escalonamento
+    </div>
+
+    <div class="contacts-table-wrapper">
+        <table class="contacts-table">
+            <thead>
+                <tr>
+                    <th style="width: 10%; text-align: center;">Nível</th>
+                    <th style="width: 42%; text-align: left;">Responsável</th>
+                    <th style="width: 28%; text-align: left;">Contato</th>
+                    <th style="width: 20%; text-align: center;">Tempo de acionamento</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><div class="level-circle">1º</div></td>
+                    <td>
+                        <span class="resp-title">Central Principal</span> 
+                        <span class="resp-access">(Código de acesso: 0704)</span>
+                    </td>
+                    <td><a href="tel:08000800123" class="phone-link">0800 080 0123</a></td>
+                    <td style="text-align: center;"><span class="badge-pill pill-imed">Imediato</span></td>
+                </tr>
+                <tr>
+                    <td><div class="level-circle">2º</div></td>
+                    <td><span class="resp-title">Telefone Vermelho – Plantão</span></td>
+                    <td><a href="tel:54976030354" class="phone-link">(54) 97603-0354</a></td>
+                    <td style="text-align: center;"><span class="badge-pill pill-1h">Após 1 hora</span></td>
+                </tr>
+                <tr>
+                    <td><div class="level-circle">3º</div></td>
+                    <td><span class="resp-title">Coordenador de Suporte (Canani)</span></td>
+                    <td><a href="tel:54933005258" class="phone-link">(54) 93300-5258</a></td>
+                    <td style="text-align: center;"><span class="badge-pill pill-2h">Após 2 horas</span></td>
+                </tr>
+                <tr>
+                    <td><div class="level-circle">4º</div></td>
+                    <td><span class="resp-title">Emergência – Paiva</span></td>
+                    <td><a href="tel:54920004127" class="phone-link">(54) 92000-4127</a></td>
+                    <td style="text-align: center;"><span class="badge-pill pill-4h">Após 4 horas</span></td>
+                </tr>
+                <tr>
+                    <td><div class="level-circle">5º</div></td>
+                    <td><span class="resp-title">Direção</span></td>
+                    <td><a href="tel:5497070216" class="phone-link">(54) 9707-0216</a></td>
+                    <td style="text-align: center;"><span class="badge-pill pill-6h">Após 6 horas</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="obs-box">
+        ℹ️ <strong>Observação:</strong> Todos os números atendem <u>via ligação</u> e <u>WhatsApp</u>.
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section-header">
+        🔀 2. Fluxo de escalonamento
+    </div>
+
+    <div class="fluxo-container">
+        <div class="fluxo-item">
+            <span class="fluxo-num">1</span>
+            <span class="fluxo-bold">Central de Atendimento:</span> acionamento imediato.
+        </div>
+        <div class="fluxo-item">
+            <span class="fluxo-num">2</span>
+            <span class="fluxo-bold">Plantonista:</span> após 1 hora sem resolução.
+        </div>
+        <div class="fluxo-item">
+            <span class="fluxo-num">3</span>
+            <span class="fluxo-bold">Coordenador de Operações:</span> após 2 horas sem resolução.
+        </div>
+        <div class="fluxo-item">
+            <span class="fluxo-num">4</span>
+            <span class="fluxo-bold">Suporte Técnico N3:</span> após 4 horas sem resolução.
+        </div>
+        <div class="fluxo-item">
+            <span class="fluxo-num">5</span>
+            <span class="fluxo-bold">Direção:</span> após 6 horas sem resolução.
+        </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section-header">
+        🛡️ 3. Diretrizes de escalonamento
+    </div>
+
+    <div class="guidelines-box">
+        <p>📣 O escalonamento deve ocorrer <u>conforme a criticidade</u> e <u>o impacto</u> da ocorrência, podendo haver <u>acionamento antecipado</u> dos níveis superiores em <strong>situações críticas</strong>.</p>
+        <p>O objetivo é <strong>garantir</strong> <u>agilidade na tomada de decisões</u>, <u>continuidade dos serviços</u> e <u>direcionamento</u> adequado das ocorrências até sua resolução.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-text">
+        Juntos por uma operação ainda mais eficiente!
+    </div>
+</div>
+
+</body>
+</html>
