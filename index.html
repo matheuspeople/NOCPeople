@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de documentação interna da People Telecom.">
+  <title>People Telecom | Central de Documentação</title>
+  <style>
+    :root {
+      --navy: #092f57;
+      --navy-deep: #071f3a;
+      --blue: #145da0;
+      --red: #d62828;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --text: #172638;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 35, 60, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 258px 1fr; }
+    aside {
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .brand { padding: 4px 12px 22px; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .brand-name { font-size: 29px; font-weight: 850; letter-spacing: -1.3px; }
+    .brand-name span { color: #ef4444; }
+    .brand-sub { margin-top: 5px; font-size: 10px; letter-spacing: 2.6px; font-weight: 700; color: #cbd5e1; }
+    .nav-label { color: #94a3b8; text-transform: uppercase; letter-spacing: 1.4px; font-size: 10px; font-weight: 800; padding: 0 12px; }
+    nav { display: grid; gap: 7px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+      border-radius: 9px; color: #dbe7f4; font-size: 13px; font-weight: 600;
+    }
+    .nav-link.active, .nav-link:hover { background: rgba(255,255,255,.11); color: #fff; }
+    .nav-icon { width: 20px; text-align: center; font-size: 16px; }
+    .side-note {
+      margin-top: auto; padding: 14px; border: 1px solid rgba(255,255,255,.14);
+      border-radius: 11px; color: #cbd5e1; font-size: 11px; line-height: 1.55;
+    }
+    main { min-width: 0; }
+    .topbar {
+      height: 68px; background: var(--surface); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 38px;
+    }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .top-tag { background: #eef4fb; color: var(--navy); padding: 7px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .content { max-width: 1180px; margin: 0 auto; padding: 38px; }
+    .hero {
+      position: relative; overflow: hidden; background: linear-gradient(115deg, #082c50, #14558b);
+      border-radius: 17px; padding: 36px 38px; color: #fff; box-shadow: var(--shadow);
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 250px; height: 250px; border: 38px solid rgba(255,255,255,.06);
+      border-radius: 50%; right: -60px; top: -100px;
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 10px; font-weight: 800; color: #bfdbfe; }
+    h1 { margin: 12px 0 10px; font-size: clamp(26px, 4vw, 37px); letter-spacing: -1.2px; }
+    .hero p { margin: 0; max-width: 620px; color: #dbeafe; font-size: 14px; line-height: 1.65; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 34px 0 16px; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.35px; }
+    .section-desc { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .search { width: min(260px, 100%); border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 10px 12px; font-size: 12px; outline: none; }
+    .search:focus { border-color: #6aa1d4; box-shadow: 0 0 0 3px rgba(20,93,160,.1); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .card {
+      display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      padding: 19px; min-height: 160px; box-shadow: 0 2px 8px rgba(15,35,60,.025); transition: .18s ease;
+    }
+    .card.available:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #b8cde2; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .card-icon {
+      display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px;
+      background: #edf4fb; color: var(--navy); font-size: 19px;
+    }
+    .status { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; color: #16815b; background: #e8f7ef; padding: 5px 8px; border-radius: 20px; }
+    .status.pending { color: #64748b; background: #f1f5f9; }
+    .card h3 { margin: 0 0 7px; font-size: 14px; }
+    .card p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+    .card .open { display: inline-block; margin-top: 14px; color: var(--blue); font-size: 11px; font-weight: 800; }
+    .card.disabled { opacity: .78; cursor: default; }
+    .empty { display: none; padding: 20px; color: var(--muted); font-size: 13px; background: #fff; border: 1px dashed var(--line); border-radius: 10px; }
+    footer { margin-top: 36px; padding: 18px 0 8px; border-top: 1px solid var(--line); color: #94a3b8; font-size: 10px; text-align: center; }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 215px 1fr; }
+      .content { padding: 28px 22px; }
+      .topbar { padding: 0 22px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .app { display: block; }
+      aside { padding: 15px 14px; gap: 14px; }
+      .brand { padding: 2px 7px 13px; }
+      .brand-name { font-size: 24px; }
+      .nav-label, .side-note { display: none; }
+      nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .nav-link { white-space: nowrap; padding: 9px 10px; font-size: 11px; }
+      .topbar { height: 48px; padding: 0 17px; }
+      .content { padding: 20px 15px; }
+      .hero { padding: 27px 22px; }
+      .section-head { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 140px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="brand-name">people<span>.</span></div>
+      <div class="brand-sub">TELECOM · DOCUMENTAÇÃO</div>
+    </div>
+    <div>
+      <div class="nav-label">Navegação</div>
+      <nav>
+        <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span> Início</a>
+        <a class="nav-link" href="#noc"><span class="nav-icon">▣</span> NOC</a>
+        <a class="nav-link" href="#central"><span class="nav-icon">☏</span> Central</a>
+        <a class="nav-link" href="#operacao"><span class="nav-icon">⇄</span> Operações</a>
+        <a class="nav-link" href="#comercial"><span class="nav-icon">▤</span> Comercial</a>
+      </nav>
+    </div>
+    <div class="side-note">
+      <strong>Portal interno</strong><br>
+      Consulte os procedimentos, orientações e materiais de apoio da operação em um único lugar.
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="breadcrumb">People Telecom <span aria-hidden="true"> / </span> Central de Documentação</div>
+      <div class="top-tag">Base de conhecimento</div>
+    </div>
+
+    <div class="content">
+      <section class="hero">
+        <div class="eyebrow">People Telecom</div>
+        <h1>Central de Documentação</h1>
+        <p>Um espaço para reunir processos internos, orientações técnicas, fluxos de atendimento e materiais de apoio das equipes.</p>
+      </section>
+
+      <div class="section-head" id="noc">
+        <div>
+          <h2>Documentação por área</h2>
+          <div class="section-desc">Selecione uma área para consultar seus documentos e procedimentos.</div>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Buscar documentação..." aria-label="Buscar documentação">
+      </div>
+
+      <div class="grid" id="cards">
+        <a class="card available" href="noc/escalation-list.html" data-search="noc escalonamento escalation list contatos plantão suporte técnico">
+          <div class="card-top"><div class="card-icon">☎</div><span class="status">Disponível</span></div>
+          <h3>Escalation List</h3>
+          <p>Lista de contatos e níveis de escalonamento do suporte técnico People.</p>
+          <span class="open">Abrir documento →</span>
+        </a>
+
+        <div class="card disabled" data-search="noc processos atendimento sem acesso internet lenta diagnóstico">
+          <div class="card-top"><div class="card-icon">⌘</div><span class="status pending">Em construção</span></div>
+          <h3>Processos do NOC</h3>
+          <p>Procedimentos de análise, diagnóstico e condução dos atendimentos técnicos.</p>
+        </div>
+
+        <div class="card disabled" data-search="noc scripts comandos mikrotik rede ferramentas">
+          <div class="card-top"><div class="card-icon">&lt;/&gt;</div><span class="status pending">Em construção</span></div>
+          <h3>Scripts e comandos</h3>
+          <p>Repositório de comandos, scripts e ferramentas de apoio à operação.</p>
+        </div>
+
+        <div class="card disabled" id="central" data-search="central atendimento ura telefone whatsapp funcionamento">
+          <div class="card-top"><div class="card-icon">☏</div><span class="status pending">Em construção</span></div>
+          <h3>Central de Atendimento</h3>
+          <p>Funcionamento da central, canais de contato, orientações e fluxos de atendimento.</p>
+        </div>
+
+        <div class="card disabled" id="operacao" data-search="operações agendamento visita técnica instalação manutenção retirada">
+          <div class="card-top"><div class="card-icon">⇄</div><span class="status pending">Em construção</span></div>
+          <h3>Processos Operacionais</h3>
+          <p>Agendamentos, visitas técnicas, instalações, manutenções e demais rotinas.</p>
+        </div>
+
+        <div class="card disabled" id="comercial" data-search="comercial custos cobranças taxas visita técnica">
+          <div class="card-top"><div class="card-icon">▤</div><span class="status pending">Em construção</span></div>
+          <h3>Comercial e Cobranças</h3>
+          <p>Orientações comerciais, custos, taxas e critérios de cobrança.</p>
+        </div>
+
+        <div class="card disabled" data-search="modelos máscaras mensagens whatsapp comunicados checklist">
+          <div class="card-top"><div class="card-icon">▧</div><span class="status pending">Em construção</span></div>
+          <h3>Máscaras e Modelos</h3>
+          <p>Mensagens padrão, comunicados, checklists e modelos de registro.</p>
+        </div>
+
+        <div class="card disabled" data-search="documentos materiais apoio arquivos">
+          <div class="card-top"><div class="card-icon">▱</div><span class="status pending">Em construção</span></div>
+          <h3>Materiais de Apoio</h3>
+          <p>Documentos de consulta e referências utilizadas pelas equipes.</p>
+        </div>
+      </div>
+      <div class="empty" id="empty">Nenhuma documentação encontrada para essa busca.</div>
+
+      <footer>People Telecom · Central de Documentação · Uso interno</footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('#cards .card')];
+  const empty = document.getElementById('empty');
+
+  search.addEventListener('input', () => {
+    const term = search.value.trim().toLocaleLowerCase('pt-BR');
+    let visible = 0;
+    cards.forEach(card => {
+      const content = (card.innerText + ' ' + (card.dataset.search || '')).toLocaleLowerCase('pt-BR');
+      const match = content.includes(term);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
