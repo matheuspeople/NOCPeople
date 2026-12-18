@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Procedimentos técnicos do NOC People Telecom.">
+<title>People Telecom | Processos do NOC</title>
+
+<style>
+:root {
+  --navy: #071f3a;
+  --blue: #145da0;
+  --gold: #d6ad55;
+  --bg: #f3f6fa;
+  --white: #ffffff;
+  --text: #172638;
+  --muted: #64748b;
+  --line: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 25px 7%;
+  border-bottom: 4px solid var(--gold);
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.brand span { color: #ef4444; }
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  margin-top: 5px;
+}
+
+nav {
+  background: #fff;
+  padding: 15px 7%;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #082c50, #14558b);
+  color: white;
+  padding: 32px;
+  border-radius: 14px;
+  border-left: 5px solid var(--gold);
+}
+
+.hero small {
+  color: #e8c77e;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin: 12px 0;
+  font-size: 30px;
+}
+
+.hero p {
+  color: #dbeafe;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 35px 0 8px;
+  font-size: 20px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 21px;
+  text-decoration: none;
+  color: var(--text);
+  transition: .2s;
+}
+
+.card.available:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(0,0,0,.07);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.icon {
+  background: #edf4fb;
+  color: var(--navy);
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.status {
+  background: #e8f7ef;
+  color: #16815b;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.open {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--blue);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.card.disabled {
+  opacity: .7;
+  cursor: default;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 22px;
+}
+
+@media(max-width:650px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">people<span>.</span></div>
+  <div class="subtitle">TELECOM · DOCUMENTAÇÃO INTERNA</div>
+</header>
+
+<nav>
+  <a href="../index.html">← Voltar ao portal principal</a>
+  &nbsp; / &nbsp; NOC / Processos
+</nav>
+
+<main>
+
+<section class="hero">
+  <small>PEOPLE TELECOM · NOC</small>
+  <h1>Processos do NOC</h1>
+  <p>
+    Central de procedimentos técnicos para orientar a equipe nas análises,
+    diagnósticos, tratativas e encaminhamentos de ocorrências.
+  </p>
+</section>
+
+<h2 class="section-title">Procedimentos técnicos</h2>
+<p class="description">
+  Selecione o procedimento desejado para consultar as orientações.
+</p>
+
+<div class="grid">
+
+  <a class="card available" href="../sem-acesso.html">
+    <div class="card-top">
+      <div class="icon">🌐</div>
+      <span class="status">Disponível</span>
+    </div>
+    <h3>Cliente sem acesso à internet</h3>
+    <p>
+      Diagnóstico de indisponibilidade total, análise da ONU,
+      sinal óptico, PPPoE e critérios para abertura de visita técnica.
+    </p>
+    <span class="open">Consultar procedimento →</span>
+  </a>
+
+  <div class="card disabled">
+    <div class="card-top">
+      <div class="icon">📶</div>
+      <span class="status pending">Em construção</span>
+    </div>
+    <h3>Internet lenta</h3>
+    <p>
+      Verificação de velocidade, equipamentos, Wi-Fi,
+      consumo e desempenho da conexão.
+    </p>
+  </div>
+
+  <div class="card disabled">
+    <div class="card-top">
+      <div class="icon">⚠️</div>
+      <span class="status pending">Em construção</span>
+    </div>
+    <h3>Instabilidade na conexão</h3>
+    <p>
+      Análise de quedas recorrentes, oscilações,
+      desconexões e possíveis causas.
+    </p>
+  </div>
+
+  <div class="card disabled">
+    <div class="card-top">
+      <div class="icon">📊</div>
+      <span class="status pending">Em construção</span>
+    </div>
+    <h3>Perda de pacotes</h3>
+    <p>
+      Orientações para testes de conectividade,
+      interpretação de resultados e diagnóstico.
+    </p>
+  </div>
+
+  <div class="card disabled">
+    <div class="card-top">
+      <div class="icon">🔦</div>
+      <span class="status pending">Em construção</span>
+    </div>
+    <h3>Análise de sinal óptico</h3>
+    <p>
+      Interpretação dos níveis de sinal, condições
+      da fibra e identificação de possíveis falhas.
+    </p>
+  </div>
+
+  <div class="card disabled">
+    <div class="card-top">
+      <div class="icon">🔧</div>
+      <span class="status pending">Em construção</span>
+    </div>
+    <h3>Diagnóstico de equipamentos</h3>
+    <p>
+      Verificações de ONU, roteadores, VLAN,
+      PPPoE e demais equipamentos da conexão.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  People Telecom · NOC · Documentação interna
+</footer>
+
+</main>
+</body>
+</html>
